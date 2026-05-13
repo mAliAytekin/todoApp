@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:sqlite:./todo.db
+    driver-class-name: org.sqlite.JDBC
+    username: "mytkn"
+    password: "123456789"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+        format_sql: true
+    open-in-view: false
+  thymeleaf:
+    cache: false
+  security:
+    user:
+      name: admin
+      password: admin
+      roles: ADMIN
+
+server:
+  port: 8080

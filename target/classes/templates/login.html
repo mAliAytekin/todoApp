@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giris | Todo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-body">
+<main class="auth-container">
+    <h1>Todo Giris</h1>
+    <p>Devam etmek icin giris yap.</p>
+
+    <form th:action="@{/login}" method="post" class="auth-form">
+        <label for="username">Kullanici Adi</label>
+        <input id="username" name="username" type="text" required autofocus>
+
+        <label for="password">Sifre</label>
+        <input id="password" name="password" type="password" required>
+
+        <button type="submit">Giris Yap</button>
+    </form>
+
+    <p class="error" th:if="${param.error}">Kullanici adi veya sifre hatali.</p>
+    <p class="info" th:if="${param.logout}">Basariyla cikis yaptiniz.</p>
+</main>
+</body>
+</html>

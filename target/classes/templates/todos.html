@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Listesi</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="todo-container">
+    <header class="todo-header">
+        <h1>Todo Listesi</h1>
+        <form th:action="@{/logout}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <button type="submit" class="secondary">Cikis</button>
+        </form>
+    </header>
+
+    <form th:action="@{/todos}" method="post" class="todo-form">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <input name="title" type="text" placeholder="Yeni gorev..." maxlength="140" required>
+        <button type="submit">Ekle</button>
+    </form>
+
+    <section class="todo-list" th:if="${!#lists.isEmpty(todos)}">
+        <article class="todo-item" th:each="todo : ${todos}">
+            <form th:action="@{'/todos/' + ${todo.id} + '/toggle'}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="checkbox" th:text="${todo.completed ? 'Tamamlandi' : 'Bekliyor'}"></button>
+            </form>
+
+            <p th:text="${todo.title}" th:classappend="${todo.completed} ? 'done' : ''"></p>
+
+            <form th:action="@{'/todos/' + ${todo.id} + '/delete'}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="danger">Sil</button>
+            </form>
+        </article>
+    </section>
+
+    <p th:if="${#lists.isEmpty(todos)}" class="empty">Henuz gorev yok, ilk gorevi ekle.</p>
+</main>
+</body>
+</html>
